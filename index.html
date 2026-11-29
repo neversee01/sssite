@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>С Днём матери, мама ❤</title>
+<meta name="theme-color" content="#f9d5d3">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💐</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Marck+Script&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Лепестки, сердечки и искорки -->
+<canvas id="fx"></canvas>
+
+<!-- Шторка для перехода -->
+<div id="curtain"><span>❤</span></div>
+
+<!-- ===== ВСТУПЛЕНИЕ: КОНВЕРТ ===== -->
+<section id="intro">
+  <p class="intro-hint">Для самой любимой</p>
+  <h2 class="intro-title">Тебе пришло письмо…</h2>
+  <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Открыть письмо">
+    <div class="env-back"></div>
+    <div class="letter"><span class="letter-text"><span data-name></span> ❤</span></div>
+    <div class="env-front"></div>
+    <div class="env-flap"></div>
+    <div class="seal">❤</div>
+  </div>
+  <p class="intro-tap">Нажми на конверт, чтобы открыть</p>
+</section>
+
+<!-- ===== ОСНОВНЫЕ СЦЕНЫ ===== -->
+<main id="app" aria-live="polite">
+
+  <!-- 1. Приветствие -->
+  <section class="slide s-hero" data-transition="zoom" data-id="hero">
+    <div class="inner hero">
+      <svg class="rosette rv" style="--d:.1s" viewBox="-100 -100 200 200" aria-hidden="true">
+        <defs>
+          <radialGradient id="pg1" cx="50%" cy="100%" r="100%">
+            <stop offset="0" stop-color="#fff4f6"/><stop offset="1" stop-color="#e88a9a"/>
+          </radialGradient>
+          <radialGradient id="pg2" cx="50%" cy="100%" r="100%">
+            <stop offset="0" stop-color="#ffe3e8"/><stop offset="1" stop-color="#c94f6d"/>
+          </radialGradient>
+        </defs>
+        <g class="ring1">
+          <ellipse rx="20" ry="46" cy="-48" fill="url(#pg1)"/>
+          <ellipse rx="20" ry="46" cy="-48" fill="url(#pg1)" transform="rotate(45)"/>
+          <ellipse rx="20" ry="46" cy="-48" fill="url(#pg1)" transform="rotate(90)"/>
+          <ellipse rx="20" ry="46" cy="-48" fill="url(#pg1)" transform="rotate(135)"/>
+          <ellipse rx="20" ry="46" cy="-48" fill="url(#pg1)" transform="rotate(180)"/>
+          <ellipse rx="20" ry="46" cy="-48" fill="url(#pg1)" transform="rotate(225)"/>
+          <ellipse rx="20" ry="46" cy="-48" fill="url(#pg1)" transform="rotate(270)"/>
+          <ellipse rx="20" ry="46" cy="-48" fill="url(#pg1)" transform="rotate(315)"/>
+        </g>
+        <g class="ring2">
+          <ellipse rx="15" ry="32" cy="-30" fill="url(#pg2)" transform="rotate(22.5)"/>
+          <ellipse rx="15" ry="32" cy="-30" fill="url(#pg2)" transform="rotate(67.5)"/>
+          <ellipse rx="15" ry="32" cy="-30" fill="url(#pg2)" transform="rotate(112.5)"/>
+          <ellipse rx="15" ry="32" cy="-30" fill="url(#pg2)" transform="rotate(157.5)"/>
+          <ellipse rx="15" ry="32" cy="-30" fill="url(#pg2)" transform="rotate(202.5)"/>
+          <ellipse rx="15" ry="32" cy="-30" fill="url(#pg2)" transform="rotate(247.5)"/>
+          <ellipse rx="15" ry="32" cy="-30" fill="url(#pg2)" transform="rotate(292.5)"/>
+          <ellipse rx="15" ry="32" cy="-30" fill="url(#pg2)" transform="rotate(337.5)"/>
+        </g>
+        <circle r="17" fill="#f3c968"/>
+        <circle r="9" fill="#e9a93f"/>
+      </svg>
+      <p class="eyebrow rv" style="--d:.35s"><span data-date></span> · День матери</p>
+      <h1 class="script title rv" style="--d:.55s"><span data-name></span>,<br>с праздником!</h1>
+      <p class="lead typed" id="heroTyped"></p>
+      <button class="btn rv" style="--d:1.2s" data-next>Открыть поздравление <span>→</span></button>
+    </div>
+  </section>
+
+  <!-- 2. Открытки -->
+  <section class="slide s-cards" data-transition="flip" data-id="cards">
+    <div class="inner">
+      <p class="eyebrow rv">Шесть открыток</p>
+      <h2 class="heading rv" style="--d:.1s">Каждая — <em>про тебя</em></h2>
+      <p class="sub rv" style="--d:.2s">Нажми на открытку, чтобы перевернуть</p>
+      <div class="cards" id="cards"></div>
+    </div>
+  </section>
+
+  <!-- 3. Шкатулка пожеланий -->
+  <section class="slide s-wishes" data-transition="curtain" data-id="wishes">
+    <div class="inner">
+      <p class="eyebrow rv">Шкатулка пожеланий</p>
+      <h2 class="heading rv" style="--d:.1s">Я желаю <em>тебе…</em></h2>
+      <div class="giftbox rv" style="--d:.25s" id="giftbox">
+        <div class="wish-card" id="wishCard"><span class="wish-ico">✦</span><p id="wishText"></p></div>
+        <div class="box-body"><div class="ribbon-v"></div></div>
+        <div class="box-lid"><div class="ribbon-v"></div><div class="bow"><i></i><i></i></div></div>
+      </div>
+      <button class="btn rv" style="--d:.4s" id="wishBtn">Открыть шкатулку ✨</button>
+      <p class="sub small" id="wishCount"></p>
+    </div>
+  </section>
+
+  <!-- 4. За что я тебя люблю -->
+  <section class="slide s-reasons" data-transition="iris" data-id="reasons">
+    <div class="inner">
+      <p class="eyebrow rv">Список, который можно продолжать бесконечно</p>
+      <h2 class="heading rv" style="--d:.1s">За что я <em>тебя люблю</em></h2>
+      <ol class="reasons" id="reasons"></ol>
+    </div>
+  </section>
+
+  <!-- 5. Письмо -->
+  <section class="slide s-letter" data-transition="slide" data-id="letter">
+    <div class="inner">
+      <div class="paper rv" id="paper">
+        <p class="paper-greet script"><span data-name></span>!</p>
+        <p class="paper-text script" id="letterTyped"></p>
+        <p class="paper-sign script" id="letterSign"><span data-from></span></p>
+        <span class="paper-skip">нажми, чтобы показать сразу</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Финал -->
+  <section class="slide s-final" data-transition="blur" data-id="final">
+    <div class="inner final">
+      <svg class="bouquet" viewBox="0 0 300 330" aria-hidden="true">
+        <defs>
+          <symbol id="fl" viewBox="-30 -30 60 60">
+            <ellipse rx="10" ry="16" cy="-12" fill="currentColor"/>
+            <ellipse rx="10" ry="16" cy="-12" fill="currentColor" transform="rotate(60)"/>
+            <ellipse rx="10" ry="16" cy="-12" fill="currentColor" transform="rotate(120)"/>
+            <ellipse rx="10" ry="16" cy="-12" fill="currentColor" transform="rotate(180)"/>
+            <ellipse rx="10" ry="16" cy="-12" fill="currentColor" transform="rotate(240)"/>
+            <ellipse rx="10" ry="16" cy="-12" fill="currentColor" transform="rotate(300)"/>
+            <circle r="8" fill="#f3c968"/>
+            <circle r="4" fill="#e39a3a"/>
+          </symbol>
+        </defs>
+        <g class="stems" fill="none" stroke="#6f9a5c" stroke-width="4" stroke-linecap="round">
+          <path d="M150 300 C150 220 150 160 150 92"/>
+          <path d="M150 300 C140 220 110 170 92 124"/>
+          <path d="M150 300 C160 220 190 170 208 120"/>
+          <path d="M150 300 C130 240 85 210 58 180"/>
+          <path d="M150 300 C170 240 215 210 242 176"/>
+          <path d="M150 300 C145 220 125 120 118 62"/>
+          <path d="M150 300 C155 220 175 120 184 64"/>
+        </g>
+        <g class="leaves" fill="#8cb873">
+          <ellipse class="leaf" cx="122" cy="215" rx="9" ry="22" transform="rotate(-40 122 215)"/>
+          <ellipse class="leaf" cx="178" cy="215" rx="9" ry="22" transform="rotate(40 178 215)"/>
+          <ellipse class="leaf" cx="104" cy="178" rx="7" ry="18" transform="rotate(-60 104 178)"/>
+          <ellipse class="leaf" cx="196" cy="178" rx="7" ry="18" transform="rotate(60 196 178)"/>
+        </g>
+        <g class="bloom" style="--d:1.0s;color:#e88a9a"><use href="#fl" x="120" y="62" width="60" height="60"/></g>
+        <g class="bloom" style="--d:1.15s;color:#f7b6c2"><use href="#fl" x="62" y="94" width="60" height="60"/></g>
+        <g class="bloom" style="--d:1.3s;color:#d6607e"><use href="#fl" x="178" y="90" width="60" height="60"/></g>
+        <g class="bloom" style="--d:1.45s;color:#fbd3dc"><use href="#fl" x="30" y="152" width="56" height="56"/></g>
+        <g class="bloom" style="--d:1.6s;color:#f29bb0"><use href="#fl" x="214" y="148" width="56" height="56"/></g>
+        <g class="bloom" style="--d:1.75s;color:#c94f6d"><use href="#fl" x="92" y="34" width="52" height="52"/></g>
+        <g class="bloom" style="--d:1.9s;color:#f4a7b9"><use href="#fl" x="158" y="36" width="52" height="52"/></g>
+        <g class="wrap">
+          <path d="M108 248 L192 248 L170 322 L130 322 Z" fill="#f6e3d5" stroke="#e4c7b4" stroke-width="2"/>
+          <path d="M126 262 Q150 276 174 262 L170 276 Q150 290 130 276 Z" fill="#b23a5b"/>
+          <path d="M150 270 C126 250 118 286 150 272 C182 286 174 250 150 270 Z" fill="#c94f6d"/>
+          <circle cx="150" cy="271" r="5" fill="#8f1f3f"/>
+        </g>
+      </svg>
+      <h2 class="script final-title rv" style="--d:.6s">Я тебя очень люблю, мама</h2>
+      <p class="sub rv" style="--d:.9s">Спасибо, что ты есть. С Днём матери! 💐</p>
+      <button class="btn btn-hug rv" style="--d:1.2s" id="hugBtn">Отправить объятие 🤗</button>
+      <p class="hug-count" id="hugCount"></p>
+      <button class="link-btn rv" style="--d:1.4s" id="restart">↺ Посмотреть сначала</button>
+    </div>
+  </section>
+
+</main>
+
+<!-- Навигация -->
+<button class="arrow arrow-prev" id="prev" aria-label="Назад">‹</button>
+<button class="arrow arrow-next" id="next" aria-label="Вперёд">›</button>
+<nav class="dots" id="dots" aria-label="Разделы"></nav>
+<button class="music" id="music" aria-label="Музыка" title="Музыка">♪</button>
+
+<script src="js/main.js"></script>
+</body>
+</html>
